@@ -1,0 +1,11 @@
+yapilmayan_islem,deney_I_de_durum
+"Çöp değerleri eksik saymak ('_', '!@9#%8', '#F%$D@*&8', '__10000__', 'NM')",Kendi kategorisi / kendi sayısı olarak kalıyor
+"Gürültüyü düzeltmek (yaş 4510, faiz %5797, kredi sayısı -100)",Değerler olduğu gibi kalıyor
+"Müşteri içinden doldurma, medyan/mod ile doldurma",Sadece sabit -999
+Credit_History_Age'i aya çevirmek,Metin olarak kodlanıyor; alfabetik sıra anlamsız ('10 Years' < '2 Years')
+Type_of_Loan'ı kredi türlerine bölmek,Her farklı liste ayrı bir kategori (binlerce kod)
+Payment_Behaviour'ı harcama + ödeme olarak ikiye bölmek,Tek kategori
+Sıralı değişkenleri doğru sırayla kodlamak (Bad < Standard < Good),"Alfabetik kod (Bad=0, Good=1, Standard=2, _=3)"
+"Normalizasyon, ayrıklaştırma, özellik üretme/seçme, PCA",Yok
+Sınıf dengesizliği için ağırlık / SMOTE,Yok
+Satır silme,Yok; 100.000 satırın hepsi kullanılıyor
