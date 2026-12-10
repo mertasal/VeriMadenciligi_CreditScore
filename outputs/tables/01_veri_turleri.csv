@@ -1,0 +1,29 @@
+kolon,gercek_tur,ayrik_surekli,not,pandas_tipi,benzersiz_deger
+ID,Nominal (tanımlayıcı),-,"Her satırda farklı, bilgi taşımaz -> silinecek",str,100000
+Customer_ID,Nominal (tanımlayıcı),-,Sadece gruplama ve train/test ayrımı için,str,12500
+Month,Sıralı,Ayrık,Ocak < ... < Ağustos (takvim zamanı),str,8
+Name,Nominal,-,"Kişi adı, skorla ilgisiz -> silinecek",str,10139
+Age,Sayısal - oran,Ayrık,"Metin okundu, '_' ekleri var",str,1788
+SSN,Nominal (tanımlayıcı),-,Kimlik numarası -> silinecek,str,12501
+Occupation,Nominal,-,Meslek,str,16
+Annual_Income,Sayısal - oran,Sürekli,"Metin okundu, '_' ekleri var",str,18940
+Monthly_Inhand_Salary,Sayısal - oran,Sürekli,Eline geçen aylık maaş,float64,13235
+Num_Bank_Accounts,Sayısal - oran,Ayrık,Banka hesabı sayısı,int64,943
+Num_Credit_Card,Sayısal - oran,Ayrık,Kredi kartı sayısı,int64,1179
+Interest_Rate,Sayısal - oran,Sürekli,Faiz oranı (%),int64,1750
+Num_of_Loan,Sayısal - oran,Ayrık,"Metin okundu, '_' ekleri var",str,434
+Type_of_Loan,Nominal (çok değerli),-,Virgüllü kredi listesi -> asimetrik ikili dummy'ler,str,6260
+Delay_from_due_date,Sayısal - oran,Ayrık,Gecikme günü; negatif = erken ödeme,int64,73
+Num_of_Delayed_Payment,Sayısal - oran,Ayrık,"Metin okundu, '_' ekleri var",str,749
+Changed_Credit_Limit,Sayısal - oran,Sürekli,Limit değişimi; tek başına '_' değerleri var,str,4384
+Num_Credit_Inquiries,Sayısal - oran,Ayrık,Kredi sorgu sayısı,float64,1223
+Credit_Mix,Sıralı,-,Bad < Standard < Good; '_' çöp değeri var,str,4
+Outstanding_Debt,Sayısal - oran,Sürekli,"Metin okundu, '_' ekleri var",str,13178
+Credit_Utilization_Ratio,Sayısal - oran,Sürekli,Kredi kullanım oranı,float64,100000
+Credit_History_Age,Sayısal - oran,Sürekli,'22 Years and 1 Months' metni -> ay sayısına çevrilecek,str,404
+Payment_of_Min_Amount,İkili (simetrik),-,Yes/No; ek olarak 'NM' değeri var,str,3
+Total_EMI_per_month,Sayısal - oran,Sürekli,Aylık kredi taksiti,float64,14950
+Amount_invested_monthly,Sayısal - oran,Sürekli,"Metin okundu, '__10000__' gibi değerler var",str,91049
+Payment_Behaviour,Nominal,-,İçinde iki sıralı bilgi: harcama + ödeme büyüklüğü,str,7
+Monthly_Balance,Sayısal - oran,Sürekli,"Metin okundu, '_' ekli dev negatif değerler var",str,98792
+Credit_Score,Sıralı (HEDEF),-,Poor < Standard < Good; modelde 3 sınıf,str,3

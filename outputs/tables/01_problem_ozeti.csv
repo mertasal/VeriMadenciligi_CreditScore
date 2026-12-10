@@ -1,0 +1,19 @@
+problem,var_mi,nerede,olcum,kanit_bolum,cozum_03,satir_silinir_mi
+Eksik değerler,Var,8 kolon (en çok Monthly_Inhand_Salary %15),60.071 NaN hücre,"3.1, 3.4","Aynı müşterinin diğer aylarından mod/medyan (%100 mümkün, 3.6); alternatif: ortalama, KNN imputer",Hayır
+Gizli eksik (çöp/yer tutucu değer),Var,"Credit_Mix, Payment_Behaviour, Occupation, SSN, Amount_invested_monthly, Changed_Credit_Limit, Monthly_Balance + NM",46.834 çöp + 12.007 NM,"3.2, 5.5","NaN'a çevir, sonra müşteri içinden doldur",Hayır
+Yapısal eksik,Var,Type_of_Loan,11.408 boş satır; Num_of_Loan = 0 olan 10.930 satırın hepsi boş,3.5,Doldurma yok: 'No Loan' kategorisi / bütün kredi dummy'leri 0,Hayır
+Hatalı veri girişi,Var,"8 sayısal kolon metin okunmuş; Age, Num_of_Loan, Num_Bank_Accounts, Num_of_Delayed_Payment","20.457 '_' ekli sayı, 7.317 imkânsız değer (negatif yaş/kredi vb.)","2, 4.4","'_' sil ve sayıya çevir; imkânsız değerleri NaN yap, müşteri içinden doldur",Hayır
+Gürültülü veri,Var,"Age, Annual_Income, Num_Bank_Accounts, Num_Credit_Card, Interest_Rate, Num_of_Loan",13.748 hücre müşteri modundan > 1 sapıyor,"3.7, 4.2, 6.2",Müşterinin modu ile değiştir (müşteri içi düzeltme),Hayır
+Aykırı değerler,Var,IQR'a göre 16 kolon,51.537 IQR aykırı; gelirde bunların 1.487'i gerçek yüksek gelir,"4.4, 6.3, 6.6","IQR / Z-Score / kümeleme karşılaştırması; gürültü düzeltilir, doğal kuyruk korunur",Hayır
+Tutarsız veri,Var,Müşteri içinde sabit olması gereken sayısal kolonlar,Kolon başına 743–3.743 müşteri; kategoriklerde 0,3.7,Müşteri modu ile tutarlı hale getir (gürültü düzeltmesiyle aynı adım),Hayır
+Tekrarlanan kayıtlar,Yok,-,"0 tam tekrar, ID hariç 0",3,Gerekmiyor,-
+Gereksiz özellikler,Var,"ID, Name, SSN; zayıf: Occupation, Month","Tanımlayıcılar; Occupation ve Month Cramér's V = 0,03","2, 5.5, 7.4",ID/Name/SSN kolon olarak kaldırılır; Occupation/Month özellik seçiminde test edilir,Hayır (kolon)
+Fazlalık (redundancy),Var,Annual_Income ↔ Monthly_Inhand_Salary,"Spearman 0.975, oran medyanı 1.002","5.3, 6.6",Korelasyon tabanlı fazlalık analizi; birini çıkarmayı özellik seçiminde test et,Hayır (kolon)
+Farklı ölçekler,Var,Bütün sayısal kolonlar,"Credit_Utilization_Ratio 20–50, Annual_Income 7.005–24.198.062",4.3,Min-Max / Z-Score / Decimal Scaling karşılaştırması (ağaç modelinde etki beklenmez),Hayır
+Dengesiz sınıflar,Var,Credit_Score,"Standard %53.2, Poor %29.0, Good %17.8",6.1,Macro F1 + balanced accuracy; class weight / SMOTE sadece train'de (ek deney),Hayır
+Yüksek boyut,Yok,-,"28 kolon, 100.000 satır",2,Gerekmiyor; PCA ve özellik seçimi yine de karşılaştırma için denenecek,-
+Farklı veri türleri,Var,Bütün veri,"Sayısal 17, Nominal 7, Sıralı 3, İkili 1",2,"Ordinal/label encoding (Credit_Mix, Min_Amount), one-hot (Occupation); Gower uzaklığı",Hayır
+Metne gömülü bilgi,Var,"Credit_History_Age, Type_of_Loan, Payment_Behaviour","'22 Years and 1 Months', virgüllü kredi listesi, birleşik davranış etiketi","2, 7.5",Aya çevir; 9 kredi dummy'si + kredi sayısı; harcama + ödeme olarak ikiye böl,Hayır
+Çarpık dağılım,Var,Para kolonları,Annual_Income çarpıklık 12.5,"4.6, 6.4",Temizlikten sonra log dönüşümü (analiz ve uzaklık için; ağaç modeli etkilenmez),Hayır
+Panel yapı (müşteri içi bağımlılık),Var,Customer_ID,12.500 müşteri × 8 ay; skor 7.292 müşteride değişiyor,3.7,GroupShuffleSplit ile Customer_ID'ye göre ayrım (sızıntı önleme),-
+Birden fazla kaynak,Yok,-,Tek dosya (train.csv),-,Gerekmiyor,-
