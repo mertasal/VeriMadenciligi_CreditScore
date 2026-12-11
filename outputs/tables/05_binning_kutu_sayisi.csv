@@ -1,0 +1,8 @@
+,Outstanding_Debt,Changed_Credit_Limit,Delay_from_due_date,emi_maas_orani,Num_of_Delayed_Payment,Total_EMI_per_month
+önce (farklı değer),9814,4228,73,9713,54,9538
+"eşit genişlik, k=5",5,5,5,5,5,5
+"eşit frekans, k=5",5,5,5,5,5,5
+"ağaç (denetimli), k=5",5,5,5,5,5,5
+"eşit genişlik, k=10",10,10,10,9,10,10
+"eşit frekans, k=10",10,10,10,9,10,9
+"ağaç (denetimli), k=10",10,10,10,10,10,10

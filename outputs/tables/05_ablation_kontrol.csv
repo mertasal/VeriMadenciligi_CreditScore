@@ -1,0 +1,21 @@
+,ham CSV'de eksik,03'te NaN yapılan,beklenen,aşama 1'de eksik,aynı mı
+Age,0,2781,2781,2781,True
+Amount_invested_monthly,4479,4305,8784,8784,True
+Annual_Income,0,999,999,999,True
+Changed_Credit_Limit,0,2091,2091,2091,True
+Credit_Mix,0,20195,20195,20195,True
+Credit_Utilization_Ratio,0,0,0,0,True
+Delay_from_due_date,0,0,0,0,True
+Interest_Rate,0,2034,2034,2034,True
+Monthly_Balance,1200,9,1209,1209,True
+Monthly_Inhand_Salary,15002,0,15002,15002,True
+Num_Bank_Accounts,0,1336,1336,1336,True
+Num_Credit_Card,0,2271,2271,2271,True
+Num_Credit_Inquiries,1965,1650,3615,3615,True
+Num_of_Delayed_Payment,7002,1380,8382,8382,True
+Num_of_Loan,0,4348,4348,4348,True
+Occupation,0,7062,7062,7062,True
+Outstanding_Debt,0,0,0,0,True
+Payment_Behaviour,0,7600,7600,7600,True
+Payment_of_Min_Amount,0,12007,12007,12007,True
+Total_EMI_per_month,0,3129,3129,3129,True

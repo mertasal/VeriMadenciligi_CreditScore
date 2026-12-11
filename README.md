@@ -42,7 +42,9 @@ Sadece `data/raw/train.csv` kullanılır (100.000 satır, 28 kolon). `test.csv` 
 | `02_deney1_baseline.ipynb` | Minimum düzenleme + Deney I | ☑ |
 | `03_preprocessing.ipynb` | Temizleme, benzerlik/uzaklık, dönüştürme, indirgeme | ☑ |
 | `04_deney2.ipynb` | Deney II + Deney I ile karşılaştırma | ☑ |
-| `05_ek_deneyler.ipynb` | Ablation ve yöntem karşılaştırmaları | ☐ |
+| `05_ek_deneyler.ipynb` | Ablation ve yöntem karşılaştırmaları | ☑ |
+
+Notebook'lar `notebooks/` klasöründen, sırayla çalıştırılmalı: her biri bir öncekinin `data/processed/` çıktısını kullanır. 03 yaklaşık 15 dakika sürer. 04 ve 05'teki uzun eğitimlerin (farklı ayrımlar, ablation vb.) sonuçları `outputs/tables/` içindeki `*_tahminleri.csv` / `*_metrikler.csv` / `04_ayrim_sonuclari.csv` dosyalarına kaydedilir. Bu dosyalar varsa notebook onları okur. Modelleri baştan eğitmek için ilgili hücrede `YENIDEN_HESAPLA = True` yapılır (04: ~15 dk, 05: ~20 dk).
 
 ## Grup üyeleri ve katkılar
 
