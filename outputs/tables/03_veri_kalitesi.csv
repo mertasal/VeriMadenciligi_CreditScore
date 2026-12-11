@@ -1,0 +1,10 @@
+ölçüt,önce,sonra,açıklama
+Satır sayısı,100000,100000,Hiç satır silinmedi; bozuk değerler müşterinin diğer aylarından düzeltildi
+Kolon sayısı,28,54,"Metinden özellik, encoding ve oranlar eklendi; Name ve SSN silindi"
+Açık eksik hücre (NaN),60071,0,3. ve 4. bölümde dolduruldu
+"Gizli eksik (çöp değer, 'NM' vb.)",53269,0,"1. bölümde NaN yapıldı, sonra dolduruldu"
+Metin olarak saklanan sayısal kolon,8,0,1. bölümde '_' ekleri silinip sayıya çevrildi
+Gürültülü / geçersiz değer (2. bölümde NaN yapılan),19928,0,Müşteri bazında yeniden dolduruldu
+Referans gürültü (6 sabit kolonda müşteri modundan > 1 sapma),13748,0,Bağımsız kontrol
+Tekrarlanan satır,0,0,Hiç yoktu
+Modele giren özellik,23,12,Önce: Deney I; sonra: Deney II (9.3'te seçildi)

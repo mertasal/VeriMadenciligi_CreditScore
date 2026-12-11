@@ -1,0 +1,61 @@
+adim,kolon,degisen_deger,yontem,sebep
+1. Temizleme,Occupation,7062,'_______' -> NaN,"Yer tutucu değer, bilgi taşımıyor"
+1. Temizleme,Credit_Mix,20195,'_' -> NaN,"Yer tutucu değer, bilgi taşımıyor"
+1. Temizleme,Payment_Behaviour,7600,'!@9#%8' -> NaN,"Yer tutucu değer, bilgi taşımıyor"
+1. Temizleme,Changed_Credit_Limit,2091,'_' -> NaN,"Yer tutucu değer, bilgi taşımıyor"
+1. Temizleme,Amount_invested_monthly,4305,'__10000__' -> NaN,"Yer tutucu değer, bilgi taşımıyor"
+1. Temizleme,Monthly_Balance,9,'__-333333333333333333333333333__' -> NaN,"Yer tutucu değer, bilgi taşımıyor"
+1. Temizleme,Payment_of_Min_Amount,12007,'NM' -> NaN,Kaydedilmemiş Yes/No (müşteride sabit)
+1. Temizleme,Age,4939,"'_' eki silindi, sayıya çevrildi",Yazım hatası; değer aynı kalır
+1. Temizleme,Annual_Income,6980,"'_' eki silindi, sayıya çevrildi",Yazım hatası; değer aynı kalır
+1. Temizleme,Num_of_Loan,4785,"'_' eki silindi, sayıya çevrildi",Yazım hatası; değer aynı kalır
+1. Temizleme,Num_of_Delayed_Payment,2744,"'_' eki silindi, sayıya çevrildi",Yazım hatası; değer aynı kalır
+1. Temizleme,Outstanding_Debt,1009,"'_' eki silindi, sayıya çevrildi",Yazım hatası; değer aynı kalır
+2. Aykırı değer,Total_EMI_per_month,2329,IQR dışı ve müşteri medyanları aralığı dışı -> NaN,Gürültü: hiçbir müşterinin tipik değeri bu kadar uç değil
+2. Aykırı değer,Annual_Income,999,IQR dışı ve müşteri medyanları aralığı dışı -> NaN,Gürültü: hiçbir müşterinin tipik değeri bu kadar uç değil
+2. Aykırı değer,Num_Credit_Card,2271,IQR dışı ve müşteri medyanları aralığı dışı -> NaN,Gürültü: hiçbir müşterinin tipik değeri bu kadar uç değil
+2. Aykırı değer,Num_Credit_Inquiries,1650,IQR dışı ve müşteri medyanları aralığı dışı -> NaN,Gürültü: hiçbir müşterinin tipik değeri bu kadar uç değil
+2. Aykırı değer,Age,2781,IQR dışı ve müşteri medyanları aralığı dışı -> NaN,Gürültü: hiçbir müşterinin tipik değeri bu kadar uç değil
+2. Aykırı değer,Num_of_Delayed_Payment,736,IQR dışı ve müşteri medyanları aralığı dışı -> NaN,Gürültü: hiçbir müşterinin tipik değeri bu kadar uç değil
+2. Aykırı değer,Num_of_Delayed_Payment,644,Negatif sayım -> NaN,Sayım/yaş negatif olamaz
+2. Aykırı değer,Num_of_Loan,4348,IQR dışı ve müşteri medyanları aralığı dışı -> NaN,Gürültü: hiçbir müşterinin tipik değeri bu kadar uç değil
+2. Aykırı değer,Interest_Rate,2034,IQR dışı ve müşteri medyanları aralığı dışı -> NaN,Gürültü: hiçbir müşterinin tipik değeri bu kadar uç değil
+2. Aykırı değer,Num_Bank_Accounts,1315,IQR dışı ve müşteri medyanları aralığı dışı -> NaN,Gürültü: hiçbir müşterinin tipik değeri bu kadar uç değil
+2. Aykırı değer,Num_Bank_Accounts,21,Negatif sayım -> NaN,Sayım/yaş negatif olamaz
+2. Aykırı değer,Total_EMI_per_month,800,Tek kez görülen ve tekrar eden değerlerden büyük -> NaN,Gerçek EMI en az 2 ay sürer; tek aylık sıçrama gürültü
+3. Eksik doldurma,Type_of_Loan,11408,NaN -> 'No Loan',Yapısal eksik: müşterinin kredisi yok
+3. Eksik doldurma,Age,2781,komşu aylar,Saklanan değer deneyinde en iyi (göreli hata 0.010)
+3. Eksik doldurma,Annual_Income,999,müşteri medyanı,Saklanan değer deneyinde en iyi (göreli hata 0.000)
+3. Eksik doldurma,Monthly_Inhand_Salary,15002,komşu aylar,Saklanan değer deneyinde en iyi (göreli hata 0.001)
+3. Eksik doldurma,Num_Bank_Accounts,1336,komşu aylar,Saklanan değer deneyinde en iyi (göreli hata 0.001)
+3. Eksik doldurma,Num_Credit_Card,2271,komşu aylar,Saklanan değer deneyinde en iyi (göreli hata 0.002)
+3. Eksik doldurma,Interest_Rate,2034,müşteri medyanı,Saklanan değer deneyinde en iyi (göreli hata 0.000)
+3. Eksik doldurma,Num_of_Loan,4348,müşteri medyanı,Saklanan değer deneyinde en iyi (göreli hata 0.000)
+3. Eksik doldurma,Num_of_Delayed_Payment,8382,müşteri medyanı,Saklanan değer deneyinde en iyi (göreli hata 0.149)
+3. Eksik doldurma,Changed_Credit_Limit,2091,müşteri medyanı,Saklanan değer deneyinde en iyi (göreli hata 0.148)
+3. Eksik doldurma,Num_Credit_Inquiries,3615,komşu aylar,Saklanan değer deneyinde en iyi (göreli hata 0.080)
+3. Eksik doldurma,Total_EMI_per_month,3129,komşu aylar,Saklanan değer deneyinde en iyi (göreli hata 0.053)
+3. Eksik doldurma,Amount_invested_monthly,8784,müşteri ortalaması,Saklanan değer deneyinde en iyi (göreli hata 0.912)
+3. Eksik doldurma,Monthly_Balance,1209,müşteri ortalaması,Saklanan değer deneyinde en iyi (göreli hata 0.636)
+3. Eksik doldurma,Occupation,7062,müşteri modu,Saklanan değer deneyinde en iyi (doğruluk 1.000)
+3. Eksik doldurma,Credit_Mix,20195,müşteri modu,Saklanan değer deneyinde en iyi (doğruluk 1.000)
+3. Eksik doldurma,Payment_Behaviour,7600,genel mod,Saklanan değer deneyinde en iyi (doğruluk 0.279)
+3. Eksik doldurma,Payment_of_Min_Amount,12007,müşteri modu,Saklanan değer deneyinde en iyi (doğruluk 1.000)
+4. Metinden özellik,Credit_History_Age,100000,Metin -> toplam ay (Credit_History_Months),Model metni sayı olarak göremez
+3. Eksik doldurma,Credit_History_Months,9030,(geçmiş - ay no) + ay no,Kredi geçmişi her ay tam 1 artıyor; kesin hesap
+4. Metinden özellik,Type_of_Loan,100000,Metin liste -> 9 kredi türü sayısı,6.261 farklı metin yerine tür başına sayı; tekrarlar korunur
+4. Metinden özellik,Payment_Behaviour,100000,6 kategori -> harcama_seviyesi (0/1) + odeme_buyuklugu (0/1/2),İki sıralı bilgi tek metinde birleşikti
+6. Encoding,Month,100000,Ay adı -> ay_no (1-8),Zaman sırası korunur (alfabetik sıra yerine)
+6. Encoding,Credit_Mix,100000,"Sıralı: Bad 0, Standard 1, Good 2",Bad < Standard < Good sırası sınıfla uyumlu (5.5)
+6. Encoding,Payment_of_Min_Amount,100000,"İkili: No 0, Yes 1",İki değerli kolon
+6. Encoding,Occupation,100000,One-hot (15 kolon),Nominal; sayı vermek sahte sıra yaratır
+6. Özellik üretme,borc_gelir_orani,100000,Oran özelliği eklendi,Mutlak tutar yerine göreli yük
+6. Özellik üretme,emi_maas_orani,100000,Oran özelliği eklendi,Mutlak tutar yerine göreli yük
+6. Özellik üretme,yatirim_maas_orani,100000,Oran özelliği eklendi,Mutlak tutar yerine göreli yük
+6. Özellik üretme,bakiye_maas_orani,100000,Oran özelliği eklendi,Mutlak tutar yerine göreli yük
+7. Normalizasyon,Tüm sayısal özellikler,0,Min-Max / Z-Score / Decimal Scaling karşılaştırıldı; uygulanmadı,GB tahminleri ölçeklemeyle değişmiyor (7.3); ham birimler yorumlanabilir kalır
+8. Ayrıklaştırma,"Age, Annual_Income, Outstanding_Debt",0,"Eşit genişlik / eşit frekans / ağaç kutulama, ortalama-medyan düzleştirme, yaş hiyerarşisi karşılaştırıldı; uygulanmadı","GB eşiklerini kendisi buluyor; kutulama bilgi ekleyemez, sadece eksiltebilir (8.5)"
+9. İndirgeme,Name,100000,Kolon silindi,"Kimlik bilgisi; Customer_ID'nin tekrarı, kişisel veri, tahmine katkısı yok"
+9. İndirgeme,SSN,100000,Kolon silindi,"Kimlik bilgisi; Customer_ID'nin tekrarı, kişisel veri, tahmine katkısı yok"
+9. Özellik seçimi,Monthly_Inhand_Salary,0,Spearman |ρ| ≥ 0.9 çiftinde sınıfla zayıf olan; modele girmeyecek,Fazlalık: aynı bilgiyi başka bir özellik taşıyor
+9. Özellik seçimi,37 özellik,0,Önem sırasında ilk 12 dışında kalanlar; modele girmeyecek (veride kalıyor),Doğrulamada tüm özelliklerle aynı skor (9.3)
