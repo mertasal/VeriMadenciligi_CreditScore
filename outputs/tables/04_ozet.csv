@@ -1,0 +1,13 @@
+ölçüt,Deney I,Deney II,fark / sonuç,kaynak
+Modele giren özellik,23,12,,03 bölüm 9
+Eğitim süresi (sn; Deney I 02'deki çalıştırmadan),104.1,30.1,,2. bölüm
+Accuracy,0.700,0.713,+0.0131,4.1
+Balanced accuracy,0.675,0.707,+0.0315,4.1
+Macro F1,0.677,0.698,+0.0208,4.1
+"ROC-AUC (OvR, macro)",0.852,0.864,+0.0120,4.1
+Good F1 (en zayıf sınıf),0.602,0.651,+0.0495,4.2
+Doğru tahmin (20.000 test satırı),13999,14261,+262,4.3
+Düzelen / bozulan satır,,,932 / 670,4.4
+McNemar p-değeri (iyimser),,,7.0e-11,5.1
+"Macro F1 farkı, %95 bootstrap aralığı",,,"[+0.0141, +0.0287]",5.2
+Macro F1 farkı pozitif olan ayrım,,,5 / 5,5.3

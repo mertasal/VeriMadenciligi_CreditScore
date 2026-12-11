@@ -41,7 +41,7 @@ Sadece `data/raw/train.csv` kullanılır (100.000 satır, 28 kolon). `test.csv` 
 | `01_eda.ipynb` | Veriyi tanıma, istatistik, görselleştirme, problem tespiti | ☑ |
 | `02_deney1_baseline.ipynb` | Minimum düzenleme + Deney I | ☑ |
 | `03_preprocessing.ipynb` | Temizleme, benzerlik/uzaklık, dönüştürme, indirgeme | ☑ |
-| `04_deney2.ipynb` | Deney II + Deney I ile karşılaştırma | ☐ |
+| `04_deney2.ipynb` | Deney II + Deney I ile karşılaştırma | ☑ |
 | `05_ek_deneyler.ipynb` | Ablation ve yöntem karşılaştırmaları | ☐ |
 
 ## Grup üyeleri ve katkılar
