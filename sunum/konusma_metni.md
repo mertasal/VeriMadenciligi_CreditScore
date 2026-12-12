@@ -1,10 +1,10 @@
 # Konuşma metni: Credit Score sınıflandırma sunumu
 
-Toplam süre yaklaşık **24 dk 10 sn** (26 slayt). Bu, 20 dakikayı yaklaşık 4 dk 10 sn aşıyor; gerekirse 12–16. slaytlardaki örnekler kısaltılabilir. Soru-cevap bu süreye dahil değil. Konuşma hızı dakikada yaklaşık 125 kelime olacak şekilde yazıldı. Sesli okununca kendi cümlelerinizle söylemeniz daha doğal olur; sayıları ise slayttaki gibi söyleyin.
+Toplam süre yaklaşık **26 dk 50 sn** (27 slayt). Bu, 20 dakikayı yaklaşık 6 dk 50 sn aşıyor; gerekirse 12–16 ve 22–23. slaytlardaki örnekler kısaltılabilir. Soru-cevap bu süreye dahil değil. Konuşma hızı dakikada yaklaşık 125 kelime olacak şekilde yazıldı. Sesli okununca kendi cümlelerinizle söylemeniz daha doğal olur; sayıları ise slayttaki gibi söyleyin.
 
 **Önerilen paylaşım** (değiştirebilirsiniz):
 - [Üye 1]: slayt 1–11 (problem, veri görselleştirme, Deney I, temizleme, gürültü, doldurma), yaklaşık 9,8 dk.
-- [Üye 2]: slayt 12–26 (özellik üretimi ve seçimi, sonuçlar, özellik önemi, kapanış), yaklaşık 14,3 dk.
+- [Üye 2]: slayt 12–27 (özellik üretimi ve seçimi, sonuçlar, özellik önemi, kapanış), yaklaşık 17,0 dk.
 
 Her slaytın başlığında o slaytın süresi ve sunumun o slayt bitene kadarki toplam süresi yazıyor. Aynı metin PPTX dosyasında konuşmacı notu olarak da var.
 
@@ -164,29 +164,39 @@ Peki model karar verirken en çok neye bakıyor? Bu grafik Deney II'deki 12 öze
 
 Credit_Mix ilginç: Deney I'de önemi 0,18'di, Deney II'de 0,29'a çıktı. Çünkü Deney I'de satırların beşte birinde Credit_Mix sadece bir alt çizgiydi. Müşterinin diğer aylarından doldurunca model bu özelliğe çok daha fazla güvenebildi. Bir önceki slaytta gördüğümüz kazancın kaynağı da buydu.
 
-## 22 · Fark şans mı? (0:50 · toplam 21:45)
+## 22 · Fark şans mı? Bootstrap (1:55 · toplam 22:50)
 
-0,021 küçük bir fark; şans olabilir mi? Üç yolla test ettik. Birincisi bootstrap: test müşterilerini bin kez yeniden örnekledik ve her seferinde farkı hesapladık. Satırları değil müşterileri örnekledik, çünkü aynı müşterinin ayları birbirine bağlı. Farkların yüzde 95'i 0,014 ile 0,029 arasında; bin örneğin hiçbirinde fark sıfır ya da negatif değil. Aralık sıfırı içermediği için fark anlamlı.
+Deney II, macro F1'de 0,021 daha iyi. Ama bu küçük bir fark ve test kümemiz sonlu: 2.500 müşteri. Başka 2.500 müşteri seçseydik skorlar biraz farklı çıkardı. Ne kadar farklı? Deney I'in F1'i tek başına 0,663 ile 0,690 arasında oynuyor; bu oynama farkın kendisinden büyük. O zaman soru şu: 0,021 gerçek mi, yoksa test kümesinin şansı mı?
 
-İkincisi, müşteri ayrımını beş farklı şekilde yaptık; fark beşinde de pozitif. Üçüncüsü McNemar testi: p-değeri çok küçük, ama bu test aynı müşterinin 8 ayını bağımsız saydığı için iyimser; onu sadece destek olarak veriyoruz.
+Bunu bootstrap ile cevapladık. Fikri basit: elimizdeki test kümesinden kura çekerek yeni test kümeleri üretiyoruz. Birinci adım: 2.500 test müşterisinden kurayla yine 2.500 müşteri çekiyoruz. Çektiğimiz müşteriyi geri koyuyoruz, yani aynı müşteri iki kez gelebilir, bazıları hiç gelmez. İkinci adım: çekilen müşterilerin bütün aylarında iki modelin F1'ini hesaplayıp farkı yazıyoruz. Modeli yeniden eğitmiyoruz; aynı tahminlere başka bir müşteri kümesiyle bakıyoruz. Üçüncü adım: bunu bin kez tekrarlıyoruz. Elimizde bin tane "başka bir test kümesi olsaydı fark ne olurdu" cevabı oluyor.
 
-## 23 · Hangi adım işe yaradı? Ablation (0:50 · toplam 22:35)
+Grafik bu bin farkın dağılımı. Yüzde 95 aralığı şöyle bulunuyor: bin farkı küçükten büyüğe dizip en küçük 25'ini ve en büyük 25'ini atıyoruz. Kalan aralık artı 0,014 ile artı 0,029. Sıfır, yani "fark yok", bu aralığın içinde değil; bin örneğin hiçbirinde Deney I, Deney II'ye eşit ya da ondan iyi çıkmadı. Bu yüzden fark şans değil diyoruz.
+
+Bir ayrıntı: satır değil müşteri çektik. Aynı müşterinin 8 ayı birbirine çok benziyor; satırları ayrı ayrı çekseydik elimizde 20.000 bağımsız gözlem varmış gibi davranırdık ve sonuç olduğundan daha kesin görünürdü.
+
+## 23 · Fark şans mı? İki ek kanıt (1:35 · toplam 24:25)
+
+Bootstrap'i iki ek kanıtla destekledik. Birincisi, başka müşteri ayrımları. Ayrım, hangi müşterilerin train'e, hangilerinin teste gideceğini belirleyen kura; seed de bu kurayı belirleyen sayı. Asıl ayrımımız seed 42. Dört farklı seed ile müşterileri yeniden ayırdık ve iki modeli her seferinde baştan eğittik. Deney I'in skoru ayrımdan ayrıma değişiyor, ama fark beşinde de pozitif: en az 0,018, en çok 0,027. Yani seed 42, Deney II'yi kayıran şanslı bir ayrım değil. Bir sınırlama var: ön işlemedeki eşikler ve seçilen 12 özellik seed 42'nin train müşterilerinden öğrenildi ve burada sabit tutuldu.
+
+İkincisi McNemar testi. Bu test sadece iki modelin farklı cevap verdiği satırlara bakıyor; 1.602 satır. Modeller eşit iyi olsaydı bu satırlar yazı-tura gibi yarı yarıya bölünürdü, yaklaşık 801'e 801. Gözlenen ise 932 satırda Deney II, 670 satırda Deney I haklı. p-değeri şunu söylüyor: modeller gerçekten eşit olsaydı bu kadar dengesiz bir sonucun şansla çıkma olasılığı 7 çarpı 10 üzeri eksi 11, yani yüz milyarda 7. Ama bu test aynı müşterinin 8 ayını bağımsız sayıyor, bu yüzden olasılığı olduğundan küçük gösteriyor. Asıl kanıtımız bootstrap; McNemar'ı sadece destek olarak veriyoruz.
+
+## 24 · Hangi adım işe yaradı? Ablation (0:50 · toplam 25:15)
 
 Farkı hangi adım yarattı? Ablation şu demek: Deney I'den başlayıp ön işleme adımlarını tek tek ekledik ve her adımın katkısını ölçtük. Grafikteki her nokta bir model, dikey çubuk o adımın güven aralığı.
 
 Tek büyük sıçrama doldurma adımında: artı 0,021, yani iki deney arasındaki farkın tamamı. Temizleme tek başına anlamsız: çöpü NaN yapmak yetmiyor, yerine doğru değeri koymak gerekiyor. Özellik üretimi, encoding ve seçim F1'i değiştirmedi; ama seçim modeli 50'den 12 özelliğe indirip üç kat hızlandırdı. Sağdaki grafikte en çok kazanan sınıfın Good olduğu görülüyor.
 
-## 24 · Ek deneyler (0:50 · toplam 23:25)
+## 25 · Ek deneyler (0:50 · toplam 26:05)
 
 Kararlarımızı alternatiflerle de karşılaştırdık. Doldurmada müşteri bazlı yöntemler en iyisi; genel medyan F1'i 0,019 düşürdü, IterativeImputer ise 107 imkânsız negatif değer üretti. Binning hiçbir durumda iyileştirmedi; az kutulu, denetimsiz binning anlamlı olarak kötüleştirdi. Normalizasyon Gradient Boosting'i hiç değiştirmedi, KNN'yi çok iyileştirdi.
 
 Sınıf ağırlığı ve SMOTE ilginç: Good ve Poor'u daha çok buluyor ama Standard'ı kaybediyor; macro F1 ve AUC aynı kalıyor. Yani model daha iyi olmuyor, sadece karar sınırı kayıyor. Toplam 24 karşılaştırmanın 9'u anlamlı; anlamsız sonuçları da raporladık.
 
-## 25 · Sonuç (0:30 · toplam 23:55)
+## 26 · Sonuç (0:30 · toplam 26:35)
 
 Tek cümleyle: bu veride ön işlemenin işe yarayan kısmı, kirli değerleri bulup aynı müşterinin diğer aylarından düzeltmek oldu. Gradient Boosting bunu kendi başına yapamıyor. Hiç satır silmeden eksik, çöp ve gürültülü değerleri düzelttik ve macro F1 her ayrımda arttı. Ölçek ve kodlama gibi biçim değişiklikleri ise ağaç modelini etkilemedi.
 
-## 26 · Katkılar ve kaynaklar (0:15 · toplam 24:10)
+## 27 · Katkılar ve kaynaklar (0:15 · toplam 26:50)
 
 Katkılarımız slaytta yazıyor: [kısa özet]. Kodun tamamı notebook'larda ve sunumdaki bütün sayılar notebook çıktılarından. Dinlediğiniz için teşekkürler; sorularınızı alabiliriz.
 
