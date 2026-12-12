@@ -1,10 +1,10 @@
 # Konuşma metni: Credit Score sınıflandırma sunumu
 
-Toplam süre yaklaşık **19 dk 25 sn** (24 slayt). 20 dakikaya göre yaklaşık 1 dakika pay kalıyor; grafik slaytlarında grafiği göstermek için zaman bırakıldı. Soru-cevap bu süreye dahil değil. Konuşma hızı dakikada yaklaşık 125 kelime olacak şekilde yazıldı. Sesli okununca kendi cümlelerinizle söylemeniz daha doğal olur; sayıları ise slayttaki gibi söyleyin.
+Toplam süre yaklaşık **20 dk 00 sn** (24 slayt). Bu, 20 dakikayı tam dolduruyor; grafik slaytlarında grafiği göstermek için zaman ayrıldı. Soru-cevap bu süreye dahil değil. Konuşma hızı dakikada yaklaşık 125 kelime olacak şekilde yazıldı. Sesli okununca kendi cümlelerinizle söylemeniz daha doğal olur; sayıları ise slayttaki gibi söyleyin.
 
 **Önerilen paylaşım** (değiştirebilirsiniz):
 - [Üye 1]: slayt 1–11 (problem, veri görselleştirme, Deney I, temizleme, gürültü, doldurma), yaklaşık 9,8 dk.
-- [Üye 2]: slayt 12–24 (özellik üretimi ve seçimi, sonuçlar, özellik önemi, kapanış), yaklaşık 9,6 dk.
+- [Üye 2]: slayt 12–24 (özellik üretimi ve seçimi, sonuçlar, özellik önemi, kapanış), yaklaşık 10,2 dk.
 
 Her slaytın başlığında o slaytın süresi ve sunumun o slayt bitene kadarki toplam süresi yazıyor. Aynı metin PPTX dosyasında konuşmacı notu olarak da var.
 
@@ -86,13 +86,17 @@ Her kolon için hangisinin kullanılacağını ölçerek seçtik: bilinen değer
 
 Kredi geçmişi özel bir durum: her ay tam 1 ay artıyor, o yüzden eksik ay hatasız hesaplanıyor; komşu aylarla hata 0,358 ay olurdu. Type_of_Loan boşsa müşterinin kredisi yok demek; onu "No Loan" yaptık. Toplam 123 bin değer dolduruldu.
 
-## 12 · Adım 4–5: Özellik üretimi ve encoding (0:45 · toplam 10:35)
+## 12 · Adım 4–5: Özellik üretimi ve encoding (gerçek satır örneği) (1:20 · toplam 11:10)
 
-Bazı kolonlarda bilgi metnin içine gömülüydü. Kredi geçmişi "22 Years and 1 Months" gibi yazılmış; bunu 265 aya çevirdik. Type_of_Loan'da 6.261 farklı metin vardı; bunları 9 kredi türünün sayısına çevirdik ve toplamın kredi sayısına eşit olduğunu kontrol ettik. Payment_Behaviour iki bilgiyi birleştiriyordu, harcama düzeyi ve ödeme büyüklüğü; ikiye ayırdık.
+Bu adımı gerçek bir satırla anlatalım: veri setinin ilk satırı, CUS_0xd40 müşterisinin Ocak ayı. Kredi geçmişi "22 Years and 1 Months" diye metin olarak yazılmış. Model metni okuyamaz; Deney I'de bu kolon 404 ayrı kategoriydi ve 300 ayın 200 aydan uzun olduğunu bilmiyordu. Biz 22 çarpı 12 artı 1, yani 265 aya çevirdik.
 
-Ay isimleri Deney I'de alfabetik kodlanmıştı, Nisan sıfır oluyordu; zaman sırasına çevirdik. Credit_Mix sıralı olduğu için 0-1-2, meslek sırasız olduğu için one-hot. Ayrıca borç/gelir gibi dört oran ürettik.
+Kredi türleri de tek bir metin; veride 6.261 farklı metin vardı. Her tür için bir sayı tuttuk: bu müşteride dört türden birer tane, diğer beşinden sıfır. Toplam dört, kredi sayısıyla aynı. Bir türden iki kredi varsa iki yazıyoruz; CUS_0xb217'de öğrenci kredisi iki kez geçiyor.
 
-## 13 · Benzerlik, uzaklık ve normalizasyon (0:45 · toplam 11:20)
+Ödeme davranışı iki bilgi taşıyor: harcama yüksek, ödemeler küçük. Bunu harcama 1, ödeme 0 diye ayırdık. Ocak, ay numarası 1 oldu; Deney I ayları alfabetik sıralamıştı, Nisan sıfırdı.
+
+Credit_Mix bu satırda alt çizgiydi, yani çöp değer. Müşterinin diğer yedi ayı Good olduğu için Good yaptık; sıralı kodda Good 2. Meslekler arasında sıra olmadığı için one-hot kullandık. Son olarak oranlar: borç 809, yıllık gelir 19 bin, borç/gelir 0,042. Aynı borç düşük gelirde ağır, yüksek gelirde hafif; bunun gibi dört oran ürettik.
+
+## 13 · Benzerlik, uzaklık ve normalizasyon (0:45 · toplam 11:55)
 
 Ölçeklemeden Euclidean uzaklık hesaplanınca uzaklığın yüzde 99,2'si yıllık gelirden geliyor; diğer kolonlar neredeyse hiç sayılmıyor. Z-Score sonrası hiçbir özellik yüzde 15'ten fazla pay almıyor.
 
@@ -100,17 +104,17 @@ Uzaklığın işe yarayıp yaramadığını şöyle ölçtük: bir müşterinin 
 
 Ama Gradient Boosting için normalizasyonun etkisi sıfır: tahminlerin yüzde 100'ü aynı kaldı, çünkü ağaç değerleri eşikle bölüyor ve sıralama değişmiyor. Uzaklık kullanan KNN'de ise macro F1 yaklaşık 0,11 arttı.
 
-## 14 · Adım 6: İndirgeme ve özellik seçimi (0:40 · toplam 12:00)
+## 14 · Adım 6: İndirgeme ve özellik seçimi (0:40 · toplam 12:35)
 
 Ön işlemeden sonra 50 sayısal özellik vardı. Önce birbirinin kopyası olanı çıkardık: aylık maaş, yıllık gelirle neredeyse aynı bilgiyi taşıyor. Kalan 49 özellikten önem sırasına göre 12 tane seçtik. Doğrulama F1'i 0,6856'dan 0,6860'a geçti; bu fark dalgalanmadan küçük, o yüzden "iyileşti" değil "kayıp yok" diyoruz.
 
 PCA varyansın yüzde 95'ini tutsa da F1'i 0,627'ye düşürdü, uygulamadık. Bu kararları test kümesine hiç bakmadan, train içinden ayırdığımız doğrulama kümesiyle verdik. Bonus olarak eğitim süresi 104 saniyeden 31 saniyeye indi.
 
-## 15 · Veri kalitesi: önce ve sonra (0:30 · toplam 12:30)
+## 15 · Veri kalitesi: önce ve sonra (0:30 · toplam 13:05)
 
 Ön işlemenin özeti bu tablo. Satır sayısı 100 bin olarak kaldı. Açık eksik, gizli eksik, gürültü ve metin olarak okunan sayısal kolonlar sıfırlandı. Referans gürültü satırı bağımsız bir kontrol: müşterinin sabit kalması gereken bir değerin kendi modundan sapması; önce 13.748 hücre vardı, şimdi sıfır. Kolon sayısı 54'e çıktı ama modele 12 özellik giriyor. Önce temizliğin veriyi nasıl değiştirdiğine grafikle bakalım.
 
-## 16 · Görselleştirme: temizlikten sonra (1:00 · toplam 13:30)
+## 16 · Görselleştirme: temizlikten sonra (1:00 · toplam 14:05)
 
 Faiz oranını temizlikten önce ve sonra, sınıflara göre çizdik. Bu bir boxplot: kutu değerlerin ortadaki yarısını, içindeki çizgi ortanca değeri gösteriyor.
 
@@ -118,19 +122,19 @@ Solda temizlikten önce. Kutuların üstünde binlere uzanan siyah noktalar var;
 
 Sağda temizlikten sonra. En büyük değer 34 ve sınıflar arasındaki fark net: Poor'un faizi en yüksek, Standard ortada, Good'unki en düşük. Yani temizlik sınıflar arasındaki farkı bozmadı, aksine görünür hale getirdi. Şimdi asıl soru: bu temizlik modeli ne kadar iyileştirdi?
 
-## 17 · Deney II (0:50 · toplam 14:20)
+## 17 · Deney II (0:50 · toplam 14:55)
 
 Model, parametreler ve test satırları aynı; sadece veri farklı. Her metrik arttı. Accuracy 0,013 arttı: aynı 20 bin test satırında 262 doğru tahmin daha demek. Balanced accuracy, yani sınıfların recall ortalaması, 0,031 arttı. Ana ölçümüz macro F1, 0,677'den 0,698'e çıktı.
 
 En büyük kazanç en zayıf sınıfta: Good F1 0,050 arttı ve Good müşterilerin yüzde 62'si yerine yüzde 71'i bulunuyor. Bedelini de söyleyelim: Standard sınıfı 180 doğru tahmin kaybetti. Üstelik model 23 yerine 12 özellikle ve üç kat hızlı eğitiliyor.
 
-## 18 · Hatalar nerede azaldı? (0:45 · toplam 15:05)
+## 18 · Hatalar nerede azaldı? (0:45 · toplam 15:40)
 
 Soldaki iki matris Deney I ve Deney II'nin confusion matrix'i, sağdaki ikisinin farkı: mavi artış, kahverengi azalış. En büyük değişim Good satırında: Standard sanılan Good müşteri 1.360'tan 996'ya indi.
 
 Satır bazında 932 tahmin düzeldi, 670 tahmin bozuldu; net 262. Bu net kazancın yüzde 60'ı, ham veride Credit_Mix'i alt çizgi olan satırlardan geliyor. Bu satırlar test kümesinin sadece yüzde 20'si ve accuracy'leri 0,673'ten 0,713'e çıktı. Yani model en çok, müşterinin diğer aylarından doldurulan Credit_Mix sayesinde kazandı.
 
-## 19 · Model en çok neye bakıyor? Özellik önemi (1:05 · toplam 16:10)
+## 19 · Model en çok neye bakıyor? Özellik önemi (1:05 · toplam 16:45)
 
 Peki model karar verirken en çok neye bakıyor? Bu grafik Deney II'deki 12 özelliğin önemini gösteriyor; hepsinin toplamı 1. Çubuk ne kadar uzunsa model o özelliği o kadar çok kullanmış demek.
 
@@ -138,29 +142,29 @@ Peki model karar verirken en çok neye bakıyor? Bu grafik Deney II'deki 12 öze
 
 Credit_Mix ilginç: Deney I'de önemi 0,18'di, Deney II'de 0,29'a çıktı. Çünkü Deney I'de satırların beşte birinde Credit_Mix sadece bir alt çizgiydi. Müşterinin diğer aylarından doldurunca model bu özelliğe çok daha fazla güvenebildi. Bir önceki slaytta gördüğümüz kazancın kaynağı da buydu.
 
-## 20 · Fark şans mı? (0:50 · toplam 17:00)
+## 20 · Fark şans mı? (0:50 · toplam 17:35)
 
 0,021 küçük bir fark; şans olabilir mi? Üç yolla test ettik. Birincisi bootstrap: test müşterilerini bin kez yeniden örnekledik ve her seferinde farkı hesapladık. Satırları değil müşterileri örnekledik, çünkü aynı müşterinin ayları birbirine bağlı. Farkların yüzde 95'i 0,014 ile 0,029 arasında; bin örneğin hiçbirinde fark sıfır ya da negatif değil. Aralık sıfırı içermediği için fark anlamlı.
 
 İkincisi, müşteri ayrımını beş farklı şekilde yaptık; fark beşinde de pozitif. Üçüncüsü McNemar testi: p-değeri çok küçük, ama bu test aynı müşterinin 8 ayını bağımsız saydığı için iyimser; onu sadece destek olarak veriyoruz.
 
-## 21 · Hangi adım işe yaradı? Ablation (0:50 · toplam 17:50)
+## 21 · Hangi adım işe yaradı? Ablation (0:50 · toplam 18:25)
 
 Farkı hangi adım yarattı? Ablation şu demek: Deney I'den başlayıp ön işleme adımlarını tek tek ekledik ve her adımın katkısını ölçtük. Grafikteki her nokta bir model, dikey çubuk o adımın güven aralığı.
 
 Tek büyük sıçrama doldurma adımında: artı 0,021, yani iki deney arasındaki farkın tamamı. Temizleme tek başına anlamsız: çöpü NaN yapmak yetmiyor, yerine doğru değeri koymak gerekiyor. Özellik üretimi, encoding ve seçim F1'i değiştirmedi; ama seçim modeli 50'den 12 özelliğe indirip üç kat hızlandırdı. Sağdaki grafikte en çok kazanan sınıfın Good olduğu görülüyor.
 
-## 22 · Ek deneyler (0:50 · toplam 18:40)
+## 22 · Ek deneyler (0:50 · toplam 19:15)
 
 Kararlarımızı alternatiflerle de karşılaştırdık. Doldurmada müşteri bazlı yöntemler en iyisi; genel medyan F1'i 0,019 düşürdü, IterativeImputer ise 107 imkânsız negatif değer üretti. Binning hiçbir durumda iyileştirmedi; az kutulu, denetimsiz binning anlamlı olarak kötüleştirdi. Normalizasyon Gradient Boosting'i hiç değiştirmedi, KNN'yi çok iyileştirdi.
 
 Sınıf ağırlığı ve SMOTE ilginç: Good ve Poor'u daha çok buluyor ama Standard'ı kaybediyor; macro F1 ve AUC aynı kalıyor. Yani model daha iyi olmuyor, sadece karar sınırı kayıyor. Toplam 24 karşılaştırmanın 9'u anlamlı; anlamsız sonuçları da raporladık.
 
-## 23 · Sonuç (0:30 · toplam 19:10)
+## 23 · Sonuç (0:30 · toplam 19:45)
 
 Tek cümleyle: bu veride ön işlemenin işe yarayan kısmı, kirli değerleri bulup aynı müşterinin diğer aylarından düzeltmek oldu. Gradient Boosting bunu kendi başına yapamıyor. Hiç satır silmeden eksik, çöp ve gürültülü değerleri düzelttik ve macro F1 her ayrımda arttı. Ölçek ve kodlama gibi biçim değişiklikleri ise ağaç modelini etkilemedi.
 
-## 24 · Katkılar ve kaynaklar (0:15 · toplam 19:25)
+## 24 · Katkılar ve kaynaklar (0:15 · toplam 20:00)
 
 Katkılarımız slaytta yazıyor: [kısa özet]. Kodun tamamı notebook'larda ve sunumdaki bütün sayılar notebook çıktılarından. Dinlediğiniz için teşekkürler; sorularınızı alabiliriz.
 
