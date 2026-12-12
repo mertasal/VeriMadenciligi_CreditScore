@@ -76,7 +76,7 @@ Gürültüyü bulmak için üç klasik yöntemi denedik ve her biri bir yerde ya
 
 Z-Score ortalama ve standart sapmayı kullanıyor. Ama eksi 100 gibi değerler standart sapmayı 62,8'e şişirdi; eksi 100'ün z-skoru sadece eksi 1,64 çıktı ve yakalanmadı. Num_of_Loan'da recall 0,094. IQR ise tersini yaptı: geliri yüksek olan gerçek müşterileri gürültü sandı. İşaretlediği 2.799 gelirin 1.800'ü kişinin her ayında aynı olan gerçek gelir; precision 0,357.
 
-Bizim kuralımız iki şartı birlikte istiyor: değer IQR sınırlarının dışında olacak ve hiçbir müşterinin tipik değerine yakın olmayacak. Bu kural, kontrol ettiğimiz altı kolonun hepsinde precision ve recall 1 verdi, çünkü bu verideki gürültü gerçek değerlerden çok uzak. Toplam 19.928 değer silinmedi, NaN yapıldı.
+Bizim kuralımız iki şartı birlikte istiyor: değer IQR sınırlarının dışında olacak ve hiçbir müşterinin tipik değerine yakın olmayacak. Müşterinin tipik değeri, onun 8 aylık değerlerinin medyanı. Örneğin yaşı 4510 olan bir satır iki şartı da sağlıyor, yani gürültü. Ama çok yüksek bir gelir müşterinin her ayında aynıysa, o bir müşterinin tipik değeridir; kural onu korur. Bu kural, kontrol ettiğimiz altı kolonun hepsinde precision ve recall 1 verdi, çünkü bu verideki gürültü gerçek değerlerden çok uzak. Toplam 19.928 değer silinmedi, NaN yapıldı.
 
 ## 11 · Adım 3: Müşteri içi doldurma (1:00 · toplam 9:20)
 
