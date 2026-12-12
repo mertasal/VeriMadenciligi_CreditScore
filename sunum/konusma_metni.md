@@ -120,9 +120,11 @@ PCA varyansın yüzde 95'ini tutsa da F1'i 0,627'ye düşürdü, uygulamadık. B
 
 ## 17 · Görselleştirme: temizlikten sonra (1:00 · toplam 14:15)
 
-Temizlikten sonra aynı grafikleri tekrar çizdik. Üstte gelir ve maaş. Önce sağ tarafta dağınık noktalar vardı; bunlar milyonluk sahte gelirler. Temizlikten sonra noktalar tek bir çizgiye oturdu: yıllık gelir gerçekten yaklaşık 12 aylık maaş.
+Faiz oranını temizlikten önce ve sonra, sınıflara göre çizdik. Bu bir boxplot: kutu değerlerin ortadaki yarısını, içindeki çizgi ortanca değeri gösteriyor.
 
-Altta sınıflara göre faiz. Önce en büyük değer 5.797'ydi ve kutular eksende neredeyse görünmüyordu. Şimdi en büyük değer 34 ve sınıflar arasındaki fark net: Poor'un faizi en yüksek, Good'unki en düşük. Yaşta da en büyük değer 8.698'den 56'ya indi. Yani temizlik ilişkileri bozmadı, aksine görünür hale getirdi. Şimdi asıl soru: bu temizlik modeli ne kadar iyileştirdi?
+Solda temizlikten önce. Kutuların üstünde binlere uzanan siyah noktalar var; bunlar sahte faiz değerleri, en büyüğü yüzde 5.797. Gerçek bir faiz oranı böyle olamaz.
+
+Sağda temizlikten sonra. En büyük değer 34 ve sınıflar arasındaki fark net: Poor'un faizi en yüksek, Standard ortada, Good'unki en düşük. Yani temizlik sınıflar arasındaki farkı bozmadı, aksine görünür hale getirdi. Şimdi asıl soru: bu temizlik modeli ne kadar iyileştirdi?
 
 ## 18 · Deney II (0:50 · toplam 15:05)
 
