@@ -28,23 +28,23 @@ Ham veride dört tür sorun bulduk. 60 bin açık eksik hücre var. 53 bin gizli
 
 Asıl gözlemimiz şu: her müşterinin 8 ayı var ve yaş, gelir, kart sayısı gibi değerler aylar boyunca aynı kalıyor. Yani bozuk bir değerin doğrusu çoğu zaman aynı müşterinin diğer aylarında yazıyor. Bu yüzden satır silmek yerine düzeltmeyi seçtik; projede hiç satır silmedik.
 
-## 4 · Görselleştirme: histogram (1:15 · toplam 3:15)
+## 4 · Görselleştirme: eksik değerler (1:15 · toplam 3:15)
 
-Ön işlemeden önce veriyi grafiklerle tanıdık. Burada dört kolonun histogramı var. Histogram, değerleri aralıklara bölüp her aralıkta kaç satır olduğunu sayar.
+Önce veriyi grafiklerle tanıdık. Bu grafik her kolonda kaç eksik değer olduğunu gösteriyor. Mavi kısım gerçekten boş olan hücreler; pandas bunları kendiliğinden bulur. Turuncu kısım ise dolu görünen ama anlamsız değerler: tek bir alt çizgi ya da "!@9#%8" gibi semboller. Bunlara gizli eksik diyoruz.
+
+En çok eksik olan kolon Credit_Mix: satırların yüzde 20'si. Ama hepsi turuncu, yani gizli. Sadece boş hücreleri sayan biri en çok eksik olan kolonu hiç fark etmezdi. Oysa Credit_Mix modelin en önemli özelliklerinden biri çıktı.
+
+Bu eksikler rastgele dağılmış; sınıfla bir ilişkileri yok. Ayrıca Type_of_Loan dışında her eksik satırın müşterisinin başka bir ayında değer var. Bu yüzden eksikleri silmek yerine müşterinin kendi aylarından doldurduk.
+
+## 5 · Görselleştirme: histogram (1:15 · toplam 4:30)
+
+İkinci grafik histogram: dört kolonun değer dağılımı. Histogram, değerleri aralıklara bölüp her aralıkta kaç satır olduğunu sayar.
 
 Üst satır ham veri. Dört kolonda da değerlerin neredeyse hepsi tek bir çubuğa sıkışmış. Sebebi eksen: birkaç bin bozuk değer yüzünden yaş ekseni 8.698'e, faiz yüzde 5.797'ye kadar uzuyor. Yani ham grafik bize sadece "burada gürültü var" diyor, dağılımı göstermiyor.
 
 Alt satırda aynı kolonların makul aralıktaki değerlerini çizdik ve gerçek şekil ortaya çıktı. Bu sadece bir görünüm; hiçbir satırı silmedik.
 
 Bir de düz basamaklara dikkat edin: faiz ve hesap sayısı belli aralıklarda neredeyse eşit sıklıkta. Doğal veride bu pek görülmez; veri büyük ihtimalle yapay üretilmiş. Bu da gürültünün gerçek değerlerden neden bu kadar kolay ayrıldığını açıklıyor.
-
-## 5 · Görselleştirme: korelasyon (1:15 · toplam 4:30)
-
-Bu iki ısı haritası kolonlar arasındaki korelasyonu gösteriyor: kırmızı pozitif, mavi negatif, gri ilişki yok. Solda Pearson, sağda Spearman. Pearson değerlerin kendisine bakar; Spearman ise sadece sıralarına.
-
-Soldaki haritanın büyük kısmı gri. Ama sağda aynı kolonlar arasında belirgin ilişkiler var. Fark gürültüden geliyor: 8.698 yaşında biri Pearson'ı tek başına bozabilir, ama Spearman için o sadece "en yaşlı" kişidir.
-
-En net örnek yıllık gelir ile aylık maaş. Pearson 0,03, yani ilişki yok gibi; Spearman 0,98, yani neredeyse aynı bilgi. Mantıken de yıllık gelir yaklaşık 12 aylık maaş. Gürültü bu kadar güçlü bir ilişkiyi bile gizleyebiliyor. Bu yüzden keşif aşamasında Spearman'a baktık, temizlikten sonra Pearson'a tekrar döndük.
 
 ## 6 · Görselleştirme: sınıflar (1:15 · toplam 5:45)
 
@@ -110,19 +110,19 @@ Ama Gradient Boosting için normalizasyonun etkisi sıfır: tahminlerin yüzde 1
 
 ## 15 · Adım 6: İndirgeme ve özellik seçimi (0:40 · toplam 12:45)
 
-Ön işlemeden sonra 50 sayısal özellik vardı. Önce birbirinin kopyası olanı çıkardık: aylık maaş yıllık gelirle 0,975 korelasyonlu. Kalan 49 özellikten önem sırasına göre 12 tane seçtik. Doğrulama F1'i 0,6856'dan 0,6860'a geçti; bu fark dalgalanmadan küçük, o yüzden "iyileşti" değil "kayıp yok" diyoruz.
+Ön işlemeden sonra 50 sayısal özellik vardı. Önce birbirinin kopyası olanı çıkardık: aylık maaş, yıllık gelirle neredeyse aynı bilgiyi taşıyor. Kalan 49 özellikten önem sırasına göre 12 tane seçtik. Doğrulama F1'i 0,6856'dan 0,6860'a geçti; bu fark dalgalanmadan küçük, o yüzden "iyileşti" değil "kayıp yok" diyoruz.
 
 PCA varyansın yüzde 95'ini tutsa da F1'i 0,627'ye düşürdü, uygulamadık. Bu kararları test kümesine hiç bakmadan, train içinden ayırdığımız doğrulama kümesiyle verdik. Bonus olarak eğitim süresi 104 saniyeden 31 saniyeye indi.
 
 ## 16 · Veri kalitesi: önce ve sonra (0:30 · toplam 13:15)
 
-Ön işlemenin özeti bu tablo. Satır sayısı 100 bin olarak kaldı. Açık eksik, gizli eksik, gürültü ve metin olarak okunan sayısal kolonlar sıfırlandı. Referans gürültü satırı bağımsız bir kontrol: müşterinin sabit kalması gereken bir değerin kendi modundan sapması; önce 13.748 hücre vardı, şimdi sıfır. Kolon sayısı 54'e çıktı ama modele 12 özellik giriyor. Önce bu temizliğin verideki ilişkileri nasıl değiştirdiğine grafiklerle bakalım.
+Ön işlemenin özeti bu tablo. Satır sayısı 100 bin olarak kaldı. Açık eksik, gizli eksik, gürültü ve metin olarak okunan sayısal kolonlar sıfırlandı. Referans gürültü satırı bağımsız bir kontrol: müşterinin sabit kalması gereken bir değerin kendi modundan sapması; önce 13.748 hücre vardı, şimdi sıfır. Kolon sayısı 54'e çıktı ama modele 12 özellik giriyor. Önce temizliğin veriyi nasıl değiştirdiğine grafikle bakalım.
 
 ## 17 · Görselleştirme: temizlikten sonra (1:00 · toplam 14:15)
 
-Temizlikten sonra aynı grafikleri tekrar çizdik. Üstte gelir ve maaş. Önce sağ tarafta dağınık noktalar vardı; bunlar milyonluk sahte gelirler. Temizlikten sonra noktalar tek bir çizgiye oturdu ve Pearson 0,03'ten 0,998'e çıktı.
+Temizlikten sonra aynı grafikleri tekrar çizdik. Üstte gelir ve maaş. Önce sağ tarafta dağınık noktalar vardı; bunlar milyonluk sahte gelirler. Temizlikten sonra noktalar tek bir çizgiye oturdu: yıllık gelir gerçekten yaklaşık 12 aylık maaş.
 
-Altta sınıflara göre faiz. Önce en büyük değer 5.797'ydi ve kutular eksende neredeyse görünmüyordu. Şimdi en büyük değer 34 ve sınıflar arasındaki fark net: Poor'un faizi en yüksek, Good'unki en düşük. Yani temizlik ilişkileri bozmadı, aksine görünür hale getirdi. Şimdi asıl soru: bu temizlik modeli ne kadar iyileştirdi?
+Altta sınıflara göre faiz. Önce en büyük değer 5.797'ydi ve kutular eksende neredeyse görünmüyordu. Şimdi en büyük değer 34 ve sınıflar arasındaki fark net: Poor'un faizi en yüksek, Good'unki en düşük. Yaşta da en büyük değer 8.698'den 56'ya indi. Yani temizlik ilişkileri bozmadı, aksine görünür hale getirdi. Şimdi asıl soru: bu temizlik modeli ne kadar iyileştirdi?
 
 ## 18 · Deney II (0:50 · toplam 15:05)
 
