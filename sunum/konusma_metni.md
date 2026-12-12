@@ -1,10 +1,10 @@
 # Konuşma metni: Credit Score sınıflandırma sunumu
 
-Toplam süre yaklaşık **21 dk 45 sn** (25 slayt). Bu, 20 dakikayı yaklaşık 1 dk 45 sn aşıyor; gerekirse slayt 13–14 kısaltılabilir. Soru-cevap bu süreye dahil değil. Konuşma hızı dakikada yaklaşık 125 kelime olacak şekilde yazıldı. Sesli okununca kendi cümlelerinizle söylemeniz daha doğal olur; sayıları ise slayttaki gibi söyleyin.
+Toplam süre yaklaşık **24 dk 10 sn** (26 slayt). Bu, 20 dakikayı yaklaşık 4 dk 10 sn aşıyor; gerekirse 12–16. slaytlardaki örnekler kısaltılabilir. Soru-cevap bu süreye dahil değil. Konuşma hızı dakikada yaklaşık 125 kelime olacak şekilde yazıldı. Sesli okununca kendi cümlelerinizle söylemeniz daha doğal olur; sayıları ise slayttaki gibi söyleyin.
 
 **Önerilen paylaşım** (değiştirebilirsiniz):
 - [Üye 1]: slayt 1–11 (problem, veri görselleştirme, Deney I, temizleme, gürültü, doldurma), yaklaşık 9,8 dk.
-- [Üye 2]: slayt 12–25 (özellik üretimi ve seçimi, sonuçlar, özellik önemi, kapanış), yaklaşık 11,9 dk.
+- [Üye 2]: slayt 12–26 (özellik üretimi ve seçimi, sonuçlar, özellik önemi, kapanış), yaklaşık 14,3 dk.
 
 Her slaytın başlığında o slaytın süresi ve sunumun o slayt bitene kadarki toplam süresi yazıyor. Aynı metin PPTX dosyasında konuşmacı notu olarak da var.
 
@@ -112,17 +112,31 @@ Credit_Mix sıralı: Bad, Standard, Good. Sıralı uzaklık Bad ile Standard ara
 
 Hangi ölçünün işe yaradığını 3.000 müşteride ölçtük: bir müşterinin en yakın komşusu aynı sınıftan mı? Rastgele seçimde 0,387, ham Euclidean'da 0,452, Z-Score sonrası 0,522; denediğimiz dokuz ölçünün en iyisi. Ama Gradient Boosting için normalizasyonun etkisi sıfır: tahminlerin yüzde 100'ü aynı kaldı, çünkü ağaç değerleri eşikle bölüyor ve sıralama değişmiyor. Uzaklık kullanan KNN'de ise macro F1 yaklaşık 0,11 arttı.
 
-## 15 · Adım 6: İndirgeme ve özellik seçimi (0:40 · toplam 14:20)
+## 15 · Adım 6: Özellik seçimi, neyi attık (1:30 · toplam 15:10)
 
-Ön işlemeden sonra 50 sayısal özellik vardı. Önce birbirinin kopyası olanı çıkardık: aylık maaş, yıllık gelirle neredeyse aynı bilgiyi taşıyor. Kalan 49 özellikten önem sırasına göre 12 tane seçtik. Doğrulama F1'i 0,6856'dan 0,6860'a geçti; bu fark dalgalanmadan küçük, o yüzden "iyileşti" değil "kayıp yok" diyoruz.
+Ön işlemeden sonra 50 sayısal özellik vardı. Hepsine gerek var mı diye üç şeye baktık.
 
-PCA varyansın yüzde 95'ini tutsa da F1'i 0,627'ye düşürdü, uygulamadık. Bu kararları test kümesine hiç bakmadan, train içinden ayırdığımız doğrulama kümesiyle verdik. Bonus olarak eğitim süresi 104 saniyeden 31 saniyeye indi.
+Birincisi, aynı bilgiyi taşıyan kolonlar. Yıllık gelir ile aylık maaş müşterileri neredeyse aynı sıraya diziyor; sıra korelasyonu 0,994, yani 1'e çok yakın. Örneğin geçen slayttaki A müşterisinin geliri 101.955, maaşı 8.544; B'nin geliri 11.604, maaşı 901. Geliri yüksek olanın maaşı da yüksek. Bu yüzden maaşı çıkardık; 49 aday kaldı.
 
-## 16 · Veri kalitesi: önce ve sonra (0:30 · toplam 14:50)
+İkincisi, korelasyonun göremediği fazlalık. Minimum ödeme kolonu sınıfla güçlü ilişkili, ama modelin ona verdiği önem 0,0001. Sebebi şu: Credit_Mix'i Bad olan 19.024 satırın hepsinde cevap Yes, Good olan 24.448 satırın hepsinde No. Yani bu bilgi Credit_Mix'te zaten var.
+
+Üçüncüsü, modelin neredeyse hiç kullanmadığı gruplar. Özellik önemi, modelin ağaçlarda o özellikle yaptığı bölmelerin katkısı; bütün özelliklerin önemi toplanınca 1 ediyor. Borç tek başına 0,358 alırken 15 meslek kolonunun toplamı 0,0035, 9 kredi türü kolonunun toplamı 0,0086.
+
+Sonunda 12 özellik kaldı. Slayt 12'deki müşterinin Ocak satırı modele artık bu 12 sayı olarak giriyor: borç 809,98, Credit_Mix 2, faiz 3 ve diğerleri.
+
+## 16 · Adım 6: Özellik seçimi, kaç özellik yetiyor (1:35 · toplam 16:45)
+
+Kaç özellik yettiğini şöyle bulduk: özellikleri önem sırasına dizdik ve ilk 5, 8, 10, 12 ve daha fazla özellikle modeli yeniden eğittik. Ölçü macro F1: üç sınıfın her biri için ayrı hesaplanan F1'in ortalaması; 1 kusursuz demek. 5 özellikle 0,6655, 10 ile 0,6817, 12 ile 0,6860. 12'den sonra eğri düz; 49 özelliğin hepsiyle 0,6856.
+
+Bu küçük farklar anlamlı mı? Bunu görmek için aynı 49 özellikle modeli üç farklı rastgele örnekle eğittik. Skor 0,6856 ile 0,6902 arasında oynadı; yani sadece şans yüzünden 0,0046'lık fark çıkabiliyor. 12 ile 49 özellik arasındaki fark bundan çok küçük, bu yüzden "iyileşti" değil "kayıp yok" diyoruz. Kuralımız: 49 özellikle alınan en düşük skoru tutturan en küçük özellik sayısı; o da 12. Bu ölçümlerin hepsi train'in içinden müşteriye göre ayırdığımız doğrulama kümesinde yapıldı; test kümesine hiç bakmadık.
+
+PCA'yı da denedik. PCA özellik seçmiyor, özellikleri karıştırıp yeni eksenler üretiyor. Varyansın yüzde 95'ini tutmak için 37 bileşen gerekti ve F1 0,6271'e düştü. Ayrıca bir bileşen Credit_Mix, kredi sayısı ve borcun karışımı; "borç 1.500'ü geçince" gibi yorumlanamıyor. Bu yüzden uygulamadık. Bonus olarak eğitim süresi 104 saniyeden 31 saniyeye indi.
+
+## 17 · Veri kalitesi: önce ve sonra (0:30 · toplam 17:15)
 
 Ön işlemenin özeti bu tablo. Satır sayısı 100 bin olarak kaldı. Açık eksik, gizli eksik, gürültü ve metin olarak okunan sayısal kolonlar sıfırlandı. Referans gürültü satırı bağımsız bir kontrol: müşterinin sabit kalması gereken bir değerin kendi modundan sapması; önce 13.748 hücre vardı, şimdi sıfır. Kolon sayısı 54'e çıktı ama modele 12 özellik giriyor. Önce temizliğin veriyi nasıl değiştirdiğine grafikle bakalım.
 
-## 17 · Görselleştirme: temizlikten sonra (1:00 · toplam 15:50)
+## 18 · Görselleştirme: temizlikten sonra (1:00 · toplam 18:15)
 
 Faiz oranını temizlikten önce ve sonra, sınıflara göre çizdik. Bu bir boxplot: kutu değerlerin ortadaki yarısını, içindeki çizgi ortanca değeri gösteriyor.
 
@@ -130,19 +144,19 @@ Solda temizlikten önce. Kutuların üstünde binlere uzanan siyah noktalar var;
 
 Sağda temizlikten sonra. En büyük değer 34 ve sınıflar arasındaki fark net: Poor'un faizi en yüksek, Standard ortada, Good'unki en düşük. Yani temizlik sınıflar arasındaki farkı bozmadı, aksine görünür hale getirdi. Şimdi asıl soru: bu temizlik modeli ne kadar iyileştirdi?
 
-## 18 · Deney II (0:50 · toplam 16:40)
+## 19 · Deney II (0:50 · toplam 19:05)
 
 Model, parametreler ve test satırları aynı; sadece veri farklı. Her metrik arttı. Accuracy 0,013 arttı: aynı 20 bin test satırında 262 doğru tahmin daha demek. Balanced accuracy, yani sınıfların recall ortalaması, 0,031 arttı. Ana ölçümüz macro F1, 0,677'den 0,698'e çıktı.
 
 En büyük kazanç en zayıf sınıfta: Good F1 0,050 arttı ve Good müşterilerin yüzde 62'si yerine yüzde 71'i bulunuyor. Bedelini de söyleyelim: Standard sınıfı 180 doğru tahmin kaybetti. Üstelik model 23 yerine 12 özellikle ve üç kat hızlı eğitiliyor.
 
-## 19 · Hatalar nerede azaldı? (0:45 · toplam 17:25)
+## 20 · Hatalar nerede azaldı? (0:45 · toplam 19:50)
 
 Soldaki iki matris Deney I ve Deney II'nin confusion matrix'i, sağdaki ikisinin farkı: mavi artış, kahverengi azalış. En büyük değişim Good satırında: Standard sanılan Good müşteri 1.360'tan 996'ya indi.
 
 Satır bazında 932 tahmin düzeldi, 670 tahmin bozuldu; net 262. Bu net kazancın yüzde 60'ı, ham veride Credit_Mix'i alt çizgi olan satırlardan geliyor. Bu satırlar test kümesinin sadece yüzde 20'si ve accuracy'leri 0,673'ten 0,713'e çıktı. Yani model en çok, müşterinin diğer aylarından doldurulan Credit_Mix sayesinde kazandı.
 
-## 20 · Model en çok neye bakıyor? Özellik önemi (1:05 · toplam 18:30)
+## 21 · Model en çok neye bakıyor? Özellik önemi (1:05 · toplam 20:55)
 
 Peki model karar verirken en çok neye bakıyor? Bu grafik Deney II'deki 12 özelliğin önemini gösteriyor; hepsinin toplamı 1. Çubuk ne kadar uzunsa model o özelliği o kadar çok kullanmış demek.
 
@@ -150,29 +164,29 @@ Peki model karar verirken en çok neye bakıyor? Bu grafik Deney II'deki 12 öze
 
 Credit_Mix ilginç: Deney I'de önemi 0,18'di, Deney II'de 0,29'a çıktı. Çünkü Deney I'de satırların beşte birinde Credit_Mix sadece bir alt çizgiydi. Müşterinin diğer aylarından doldurunca model bu özelliğe çok daha fazla güvenebildi. Bir önceki slaytta gördüğümüz kazancın kaynağı da buydu.
 
-## 21 · Fark şans mı? (0:50 · toplam 19:20)
+## 22 · Fark şans mı? (0:50 · toplam 21:45)
 
 0,021 küçük bir fark; şans olabilir mi? Üç yolla test ettik. Birincisi bootstrap: test müşterilerini bin kez yeniden örnekledik ve her seferinde farkı hesapladık. Satırları değil müşterileri örnekledik, çünkü aynı müşterinin ayları birbirine bağlı. Farkların yüzde 95'i 0,014 ile 0,029 arasında; bin örneğin hiçbirinde fark sıfır ya da negatif değil. Aralık sıfırı içermediği için fark anlamlı.
 
 İkincisi, müşteri ayrımını beş farklı şekilde yaptık; fark beşinde de pozitif. Üçüncüsü McNemar testi: p-değeri çok küçük, ama bu test aynı müşterinin 8 ayını bağımsız saydığı için iyimser; onu sadece destek olarak veriyoruz.
 
-## 22 · Hangi adım işe yaradı? Ablation (0:50 · toplam 20:10)
+## 23 · Hangi adım işe yaradı? Ablation (0:50 · toplam 22:35)
 
 Farkı hangi adım yarattı? Ablation şu demek: Deney I'den başlayıp ön işleme adımlarını tek tek ekledik ve her adımın katkısını ölçtük. Grafikteki her nokta bir model, dikey çubuk o adımın güven aralığı.
 
 Tek büyük sıçrama doldurma adımında: artı 0,021, yani iki deney arasındaki farkın tamamı. Temizleme tek başına anlamsız: çöpü NaN yapmak yetmiyor, yerine doğru değeri koymak gerekiyor. Özellik üretimi, encoding ve seçim F1'i değiştirmedi; ama seçim modeli 50'den 12 özelliğe indirip üç kat hızlandırdı. Sağdaki grafikte en çok kazanan sınıfın Good olduğu görülüyor.
 
-## 23 · Ek deneyler (0:50 · toplam 21:00)
+## 24 · Ek deneyler (0:50 · toplam 23:25)
 
 Kararlarımızı alternatiflerle de karşılaştırdık. Doldurmada müşteri bazlı yöntemler en iyisi; genel medyan F1'i 0,019 düşürdü, IterativeImputer ise 107 imkânsız negatif değer üretti. Binning hiçbir durumda iyileştirmedi; az kutulu, denetimsiz binning anlamlı olarak kötüleştirdi. Normalizasyon Gradient Boosting'i hiç değiştirmedi, KNN'yi çok iyileştirdi.
 
 Sınıf ağırlığı ve SMOTE ilginç: Good ve Poor'u daha çok buluyor ama Standard'ı kaybediyor; macro F1 ve AUC aynı kalıyor. Yani model daha iyi olmuyor, sadece karar sınırı kayıyor. Toplam 24 karşılaştırmanın 9'u anlamlı; anlamsız sonuçları da raporladık.
 
-## 24 · Sonuç (0:30 · toplam 21:30)
+## 25 · Sonuç (0:30 · toplam 23:55)
 
 Tek cümleyle: bu veride ön işlemenin işe yarayan kısmı, kirli değerleri bulup aynı müşterinin diğer aylarından düzeltmek oldu. Gradient Boosting bunu kendi başına yapamıyor. Hiç satır silmeden eksik, çöp ve gürültülü değerleri düzelttik ve macro F1 her ayrımda arttı. Ölçek ve kodlama gibi biçim değişiklikleri ise ağaç modelini etkilemedi.
 
-## 25 · Katkılar ve kaynaklar (0:15 · toplam 21:45)
+## 26 · Katkılar ve kaynaklar (0:15 · toplam 24:10)
 
 Katkılarımız slaytta yazıyor: [kısa özet]. Kodun tamamı notebook'larda ve sunumdaki bütün sayılar notebook çıktılarından. Dinlediğiniz için teşekkürler; sorularınızı alabiliriz.
 
