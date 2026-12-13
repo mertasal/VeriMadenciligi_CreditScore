@@ -1,10 +1,10 @@
 # Konuşma metni: Credit Score sınıflandırma sunumu
 
-Toplam süre yaklaşık **26 dk 50 sn** (27 slayt). Bu, 20 dakikayı yaklaşık 6 dk 50 sn aşıyor; gerekirse 12–16 ve 22–23. slaytlardaki örnekler kısaltılabilir. Soru-cevap bu süreye dahil değil. Konuşma hızı dakikada yaklaşık 125 kelime olacak şekilde yazıldı. Sesli okununca kendi cümlelerinizle söylemeniz daha doğal olur; sayıları ise slayttaki gibi söyleyin.
+Toplam süre yaklaşık **27 dk 15 sn** (27 slayt). Bu, 20 dakikayı yaklaşık 7 dk 15 sn aşıyor; gerekirse 12–16 ve 22–23. slaytlardaki örnekler kısaltılabilir. Soru-cevap bu süreye dahil değil. Konuşma hızı dakikada yaklaşık 125 kelime olacak şekilde yazıldı. Sesli okununca kendi cümlelerinizle söylemeniz daha doğal olur; sayıları ise slayttaki gibi söyleyin.
 
 **Önerilen paylaşım** (değiştirebilirsiniz):
 - [Üye 1]: slayt 1–11 (problem, veri görselleştirme, Deney I, temizleme, gürültü, doldurma), yaklaşık 9,8 dk.
-- [Üye 2]: slayt 12–27 (özellik üretimi ve seçimi, sonuçlar, özellik önemi, kapanış), yaklaşık 17,0 dk.
+- [Üye 2]: slayt 12–27 (özellik üretimi ve seçimi, sonuçlar, özellik önemi, kapanış), yaklaşık 17,4 dk.
 
 Her slaytın başlığında o slaytın süresi ve sunumun o slayt bitene kadarki toplam süresi yazıyor. Aynı metin PPTX dosyasında konuşmacı notu olarak da var.
 
@@ -124,19 +124,19 @@ Birincisi, aynı bilgiyi taşıyan kolonlar. Yıllık gelir ile aylık maaş mü
 
 Sonunda 12 özellik kaldı. Slayt 12'deki müşterinin Ocak satırı modele artık bu 12 sayı olarak giriyor: borç 809,98, Credit_Mix 2, faiz 3 ve diğerleri.
 
-## 16 · Adım 6: Özellik seçimi, kaç özellik yetiyor (1:35 · toplam 16:45)
+## 16 · Adım 6: Özellik seçimi, kaç özellik yetiyor (2:00 · toplam 17:10)
 
 Kaç özellik yettiğini şöyle bulduk: özellikleri önem sırasına dizdik ve ilk 5, 8, 10, 12 ve daha fazla özellikle modeli yeniden eğittik. Ölçü macro F1: üç sınıfın her biri için ayrı hesaplanan F1'in ortalaması; 1 kusursuz demek. 5 özellikle 0,6655, 10 ile 0,6817, 12 ile 0,6860. 12'den sonra eğri düz; 49 özelliğin hepsiyle 0,6856.
 
 Bu küçük farklar anlamlı mı? Bunu görmek için aynı 49 özellikle modeli üç farklı rastgele örnekle eğittik. Skor 0,6856 ile 0,6902 arasında oynadı; yani sadece şans yüzünden 0,0046'lık fark çıkabiliyor. 12 ile 49 özellik arasındaki fark bundan çok küçük, bu yüzden "iyileşti" değil "kayıp yok" diyoruz. Kuralımız: 49 özellikle alınan en düşük skoru tutturan en küçük özellik sayısı; o da 12. Bu ölçümlerin hepsi train'in içinden müşteriye göre ayırdığımız doğrulama kümesinde yapıldı; test kümesine hiç bakmadık.
 
-PCA'yı da denedik. PCA özellik seçmiyor, özellikleri karıştırıp yeni eksenler üretiyor. Varyansın yüzde 95'ini tutmak için 37 bileşen gerekti ve F1 0,6271'e düştü. Ayrıca bir bileşen Credit_Mix, kredi sayısı ve borcun karışımı; "borç 1.500'ü geçince" gibi yorumlanamıyor. Bu yüzden uygulamadık. Bonus olarak eğitim süresi 104 saniyeden 31 saniyeye indi.
+PCA'yı da denedik. PCA özellik seçmiyor, özellikleri karıştırıp yeni eksenler üretiyor. Varyansın yüzde 95'ini tutmak için 37 bileşen gerekti ve F1 0,6271'e düştü. Neden düştü? Ağaç her bölmede tek bir özelliğe bakıyor; örneğin "Credit_Mix Good mu?". Normalizasyon her kolonun sırasını koruduğu için ağacı değiştirmedi. PCA ise kolonları birbirine karıştırıyor; bu soru artık tek bir bölmeyle sorulamıyor. Ayrıca PCA sınıfa değil, verinin en çok değiştiği yöne bakıyor. Ayrıca bir bileşen Credit_Mix, kredi sayısı ve borcun karışımı; "borç 1.500'ü geçince" gibi yorumlanamıyor. Bu yüzden uygulamadık. Bonus olarak eğitim süresi 104 saniyeden 31 saniyeye indi.
 
-## 17 · Veri kalitesi: önce ve sonra (0:30 · toplam 17:15)
+## 17 · Veri kalitesi: önce ve sonra (0:30 · toplam 17:40)
 
 Ön işlemenin özeti bu tablo. Satır sayısı 100 bin olarak kaldı. Açık eksik, gizli eksik, gürültü ve metin olarak okunan sayısal kolonlar sıfırlandı. Referans gürültü satırı bağımsız bir kontrol: müşterinin sabit kalması gereken bir değerin kendi modundan sapması; önce 13.748 hücre vardı, şimdi sıfır. Kolon sayısı 54'e çıktı ama modele 12 özellik giriyor. Önce temizliğin veriyi nasıl değiştirdiğine grafikle bakalım.
 
-## 18 · Görselleştirme: temizlikten sonra (1:00 · toplam 18:15)
+## 18 · Görselleştirme: temizlikten sonra (1:00 · toplam 18:40)
 
 Faiz oranını temizlikten önce ve sonra, sınıflara göre çizdik. Bu bir boxplot: kutu değerlerin ortadaki yarısını, içindeki çizgi ortanca değeri gösteriyor.
 
@@ -144,19 +144,19 @@ Solda temizlikten önce. Kutuların üstünde binlere uzanan siyah noktalar var;
 
 Sağda temizlikten sonra. En büyük değer 34 ve sınıflar arasındaki fark net: Poor'un faizi en yüksek, Standard ortada, Good'unki en düşük. Yani temizlik sınıflar arasındaki farkı bozmadı, aksine görünür hale getirdi. Şimdi asıl soru: bu temizlik modeli ne kadar iyileştirdi?
 
-## 19 · Deney II (0:50 · toplam 19:05)
+## 19 · Deney II (0:50 · toplam 19:30)
 
 Model, parametreler ve test satırları aynı; sadece veri farklı. Her metrik arttı. Accuracy 0,013 arttı: aynı 20 bin test satırında 262 doğru tahmin daha demek. Balanced accuracy, yani sınıfların recall ortalaması, 0,031 arttı. Ana ölçümüz macro F1, 0,677'den 0,698'e çıktı.
 
 En büyük kazanç en zayıf sınıfta: Good F1 0,050 arttı ve Good müşterilerin yüzde 62'si yerine yüzde 71'i bulunuyor. Bedelini de söyleyelim: Standard sınıfı 180 doğru tahmin kaybetti. Üstelik model 23 yerine 12 özellikle ve üç kat hızlı eğitiliyor.
 
-## 20 · Hatalar nerede azaldı? (0:45 · toplam 19:50)
+## 20 · Hatalar nerede azaldı? (0:45 · toplam 20:15)
 
 Soldaki iki matris Deney I ve Deney II'nin confusion matrix'i, sağdaki ikisinin farkı: mavi artış, kahverengi azalış. En büyük değişim Good satırında: Standard sanılan Good müşteri 1.360'tan 996'ya indi.
 
 Satır bazında 932 tahmin düzeldi, 670 tahmin bozuldu; net 262. Bu net kazancın yüzde 60'ı, ham veride Credit_Mix'i alt çizgi olan satırlardan geliyor. Bu satırlar test kümesinin sadece yüzde 20'si ve accuracy'leri 0,673'ten 0,713'e çıktı. Yani model en çok, müşterinin diğer aylarından doldurulan Credit_Mix sayesinde kazandı.
 
-## 21 · Model en çok neye bakıyor? Özellik önemi (1:05 · toplam 20:55)
+## 21 · Model en çok neye bakıyor? Özellik önemi (1:05 · toplam 21:20)
 
 Peki model karar verirken en çok neye bakıyor? Bu grafik Deney II'deki 12 özelliğin önemini gösteriyor; hepsinin toplamı 1. Çubuk ne kadar uzunsa model o özelliği o kadar çok kullanmış demek.
 
@@ -164,7 +164,7 @@ Peki model karar verirken en çok neye bakıyor? Bu grafik Deney II'deki 12 öze
 
 Credit_Mix ilginç: Deney I'de önemi 0,18'di, Deney II'de 0,29'a çıktı. Çünkü Deney I'de satırların beşte birinde Credit_Mix sadece bir alt çizgiydi. Müşterinin diğer aylarından doldurunca model bu özelliğe çok daha fazla güvenebildi. Bir önceki slaytta gördüğümüz kazancın kaynağı da buydu.
 
-## 22 · Fark şans mı? Bootstrap (1:55 · toplam 22:50)
+## 22 · Fark şans mı? Bootstrap (1:55 · toplam 23:15)
 
 Deney II, macro F1'de 0,021 daha iyi. Ama bu küçük bir fark ve test kümemiz sonlu: 2.500 müşteri. Başka 2.500 müşteri seçseydik skorlar biraz farklı çıkardı. Ne kadar farklı? Deney I'in F1'i tek başına 0,663 ile 0,690 arasında oynuyor; bu oynama farkın kendisinden büyük. O zaman soru şu: 0,021 gerçek mi, yoksa test kümesinin şansı mı?
 
@@ -174,29 +174,29 @@ Grafik bu bin farkın dağılımı. Yüzde 95 aralığı şöyle bulunuyor: bin 
 
 Bir ayrıntı: satır değil müşteri çektik. Aynı müşterinin 8 ayı birbirine çok benziyor; satırları ayrı ayrı çekseydik elimizde 20.000 bağımsız gözlem varmış gibi davranırdık ve sonuç olduğundan daha kesin görünürdü.
 
-## 23 · Fark şans mı? İki ek kanıt (1:35 · toplam 24:25)
+## 23 · Fark şans mı? İki ek kanıt (1:35 · toplam 24:50)
 
 Bootstrap'i iki ek kanıtla destekledik. Birincisi, başka müşteri ayrımları. Ayrım, hangi müşterilerin train'e, hangilerinin teste gideceğini belirleyen kura; seed de bu kurayı belirleyen sayı. Asıl ayrımımız seed 42. Dört farklı seed ile müşterileri yeniden ayırdık ve iki modeli her seferinde baştan eğittik. Deney I'in skoru ayrımdan ayrıma değişiyor, ama fark beşinde de pozitif: en az 0,018, en çok 0,027. Yani seed 42, Deney II'yi kayıran şanslı bir ayrım değil. Bir sınırlama var: ön işlemedeki eşikler ve seçilen 12 özellik seed 42'nin train müşterilerinden öğrenildi ve burada sabit tutuldu.
 
 İkincisi McNemar testi. Bu test sadece iki modelin farklı cevap verdiği satırlara bakıyor; 1.602 satır. Modeller eşit iyi olsaydı bu satırlar yazı-tura gibi yarı yarıya bölünürdü, yaklaşık 801'e 801. Gözlenen ise 932 satırda Deney II, 670 satırda Deney I haklı. p-değeri şunu söylüyor: modeller gerçekten eşit olsaydı bu kadar dengesiz bir sonucun şansla çıkma olasılığı 7 çarpı 10 üzeri eksi 11, yani yüz milyarda 7. Ama bu test aynı müşterinin 8 ayını bağımsız sayıyor, bu yüzden olasılığı olduğundan küçük gösteriyor. Asıl kanıtımız bootstrap; McNemar'ı sadece destek olarak veriyoruz.
 
-## 24 · Hangi adım işe yaradı? Ablation (0:50 · toplam 25:15)
+## 24 · Hangi adım işe yaradı? Ablation (0:50 · toplam 25:40)
 
 Farkı hangi adım yarattı? Ablation şu demek: Deney I'den başlayıp ön işleme adımlarını tek tek ekledik ve her adımın katkısını ölçtük. Grafikteki her nokta bir model, dikey çubuk o adımın güven aralığı.
 
 Tek büyük sıçrama doldurma adımında: artı 0,021, yani iki deney arasındaki farkın tamamı. Temizleme tek başına anlamsız: çöpü NaN yapmak yetmiyor, yerine doğru değeri koymak gerekiyor. Özellik üretimi, encoding ve seçim F1'i değiştirmedi; ama seçim modeli 50'den 12 özelliğe indirip üç kat hızlandırdı. Sağdaki grafikte en çok kazanan sınıfın Good olduğu görülüyor.
 
-## 25 · Ek deneyler (0:50 · toplam 26:05)
+## 25 · Ek deneyler (0:50 · toplam 26:30)
 
 Kararlarımızı alternatiflerle de karşılaştırdık. Doldurmada müşteri bazlı yöntemler en iyisi; genel medyan F1'i 0,019 düşürdü, IterativeImputer ise 107 imkânsız negatif değer üretti. Binning hiçbir durumda iyileştirmedi; az kutulu, denetimsiz binning anlamlı olarak kötüleştirdi. Normalizasyon Gradient Boosting'i hiç değiştirmedi, KNN'yi çok iyileştirdi.
 
 Sınıf ağırlığı ve SMOTE ilginç: Good ve Poor'u daha çok buluyor ama Standard'ı kaybediyor; macro F1 ve AUC aynı kalıyor. Yani model daha iyi olmuyor, sadece karar sınırı kayıyor. Toplam 24 karşılaştırmanın 9'u anlamlı; anlamsız sonuçları da raporladık.
 
-## 26 · Sonuç (0:30 · toplam 26:35)
+## 26 · Sonuç (0:30 · toplam 27:00)
 
 Tek cümleyle: bu veride ön işlemenin işe yarayan kısmı, kirli değerleri bulup aynı müşterinin diğer aylarından düzeltmek oldu. Gradient Boosting bunu kendi başına yapamıyor. Hiç satır silmeden eksik, çöp ve gürültülü değerleri düzelttik ve macro F1 her ayrımda arttı. Ölçek ve kodlama gibi biçim değişiklikleri ise ağaç modelini etkilemedi.
 
-## 27 · Katkılar ve kaynaklar (0:15 · toplam 26:50)
+## 27 · Katkılar ve kaynaklar (0:15 · toplam 27:15)
 
 Katkılarımız slaytta yazıyor: [kısa özet]. Kodun tamamı notebook'larda ve sunumdaki bütün sayılar notebook çıktılarından. Dinlediğiniz için teşekkürler; sorularınızı alabiliriz.
 
@@ -221,6 +221,9 @@ Hayır. Özellik seçimi ve yöntem seçimleri train içinden, yine müşteriye 
 
 **McNemar p-değeri neden "iyimser"?**
 McNemar her satırı bağımsız sayıyor, ama aynı müşterinin 8 ayı birbirine bağlı. Bu yüzden asıl kanıt olarak müşteri bazlı bootstrap'i ve 5 farklı ayrımı kullandık.
+
+**PCA neden F1'i düşürdü, normalizasyon neden hiç etkilemedi?**
+Normalizasyon her kolonu kendi içinde ölçekliyor, sıralama değişmiyor; ağaç aynı müşterileri aynı yerden bölüyor. PCA kolonları karıştırıyor: borç ve Credit_Mix bilgisi birçok bileşene dağılıyor, ağaç bunları tek bölmeyle soramıyor. PCA sınıfa da bakmıyor; %95 varyans, sınıf bilgisinin %95'i demek değil. Doğrulama F1'i 0,686'dan 0,627'ye düştü.
 
 **SMOTE neden Deney II'de yok?**
 Ek deneyde denedik. Good ve Poor recall'unu artırdı ama Standard recall'unu düşürdü; macro F1 ve AUC değişmedi. Yani modele yeni bilgi katmadı, sadece karar sınırını kaydırdı.
